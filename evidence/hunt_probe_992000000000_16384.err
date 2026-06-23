@@ -1,0 +1,5 @@
+state: n_ops=241517278 tx0=0 tx1=1 base_pt=32 ai=0
+pz_sched: loaded /mnt/r/Coding/shor_wins_only/pz_q946_true/q946_true_pz_sched.bin NSTEPS=530 EFF_A[0]=256 EFF_Q[348]=21 RAW_A[0]=256
+scratch ~ 1.22 GB for T=16384
+device free 15.76 GB / total 17.17 GB
+scanned 16384 in 38.425s (426.4 nonce/s); clean=15; done=16384 total_clean=15 T=16384

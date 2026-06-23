@@ -1,0 +1,2 @@
+pz_sched: loaded /mnt/r/Coding/shor_wins_only/pz_q946_true/q946_true_pz_sched.bin NSTEPS=530 EFF_A[0]=256 EFF_Q[348]=21 RAW_A[0]=256
+pzcheck: N=100000 agree=100000 mismatch=0 (100.0000%) cpu_clean=99964 gpu_clean=99964  -> PARITY GATE LAYER 1 PASS (100%)

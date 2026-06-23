@@ -1,0 +1,4 @@
+nonce,label,source,result,classical,phase,ancilla,build_seconds,eval_seconds
+993040001153,low_accept_dx,accepted=1 first_miss=dx,FAIL,4,3,0,188,103
+993090131602,low_accept_qx,accepted=1 first_miss=qx_minus_rx,FAIL,6,3,0,183,106
+993101179824,mid_accept_dx,accepted=6 first_miss=dx,FAIL,10,4,0,182,112

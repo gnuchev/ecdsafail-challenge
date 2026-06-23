@@ -1,0 +1,16 @@
+target/
+*.bin
+ops.bin
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+*.exp
+*.ptx
+*.cubin
+*.fatbin
