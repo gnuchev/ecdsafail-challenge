@@ -1,0 +1,21 @@
+# Parity gate + q1152 state self-check (RTX 4080 SUPER, sm_89, 2026-06-22)
+
+## 1) Loader parity — known f6ce76d nonce must be CLEAN
+$ GPU_SCHED=sched_f6ce76d.bin GPU_STATE=q1159_f6ce76d_state.bin ./gpu_filter 200003194569 1
+state: n_ops=10119743 tx0=0 tx1=1 base_pt=73 ai=402
+sched: loaded GPU_SCHED sched_f6ce76d.bin -> ITERS=258 SCHED_J2[0]=256 SCHED_J2[257]=13 GAP_J2[0]=23 GAP_J2[257]=12
+scratch ~ 0.31 GB for T=4096
+device free 15.76 GB / total 17.17 GB
+scanned 1 in 8.996s (0.1 nonce/s); clean=1  T=4096
+CLEAN nonce=200003194569          <- PASS (loader correct)
+
+## 2) q1152 schedule == f6ce76d schedule (so the parity route validates it)
+$ python3 dump_sched.py route/src/point_add/trailmix_ludicrous/schedule.rs sched_q1152.bin
+wrote sched_q1152.bin: ITERS=258 SCHED_J2[0]=256 SCHED_J2[-1]=13 GAP_J2[0]=23 GAP_J2[-1]=12
+
+## 3) q1152 state self-check (dump_gpu_state, FORCE_DIRTY=0 TARGET_Q=1147)
+wrote layout state_q1152.bin.layout (n_qubits=1152 n_bits=608281)
+prefix absorbed: n_ops=10194879 my.pt=81
+cfg: active_iters=402 compare_bits=57 margin=37 slope=0.707500 var_w=true
+KECCAK MATCH: my-keccak resumed-from-state == sha3 (64 bytes)   <- PASS
+DONE

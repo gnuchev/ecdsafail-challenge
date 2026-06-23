@@ -1,0 +1,14 @@
+# GPU filter throughput tuning — q1152 (RTX 4080 SUPER, sm_89, 2026-06-22)
+# cmd: GPU_SCHED=sched_q1152.bin GPU_STATE=state_q1152.bin ./gpu_filter <start> <count> <T>
+
+T=4096   (default)   scanned 100000 in 169.85s   ->  588.8 nonce/s   (scratch 0.31 GB)
+T=65536              scanned 100000 in  58.31s   -> 1715.1 nonce/s
+T=131072             scanned 200000 in 115.56s   -> 1730.6 nonce/s   (scratch 9.80 GB)
+T=163840  <-CHOSEN   scanned 200000 in 110.06s   -> 1817.1 nonce/s   (scratch 12.25 GB)
+
+# Notes:
+# - ~3.1x over default; past the toolkit README's ~1300/s claim.
+# - Saturates ~1800/s: GPU goes compute-bound past T~65536 (2.5x more threads -> +6%).
+# - GPU_TPB 64/128/256 made no measurable difference.
+# - Higher T (>=196608) OOMs the 16 GB card (scratch ~ 0.31 GB * T/4096).
+# - Survival rate ~0.017% (17 CLEAN / 100k); identical across T (filter is deterministic in nonce).

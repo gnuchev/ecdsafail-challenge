@@ -1,0 +1,16 @@
+# q1152 filter-survivor confirms — trusted eval_circuit (2026-06-22)
+# band 1000000000+ , filter T=4096 -> 17 CLEAN / 100k.  Route: FORCE_DIRTY=0 TARGET_Q=1147.
+# A win == classical/phase/ancilla all 0 + "all 9024 shots OK".  None here.
+
+nonce=1000006051 :: classical mismatches: 11   phase-garbage batches: 4   ancilla-garbage batches: 0   FAIL
+nonce=1000006921 :: classical mismatches: 3    phase-garbage batches: 6   ancilla-garbage batches: 0   FAIL
+nonce=1000019240 :: classical mismatches: 7    phase-garbage batches: 5   ancilla-garbage batches: 0   FAIL
+nonce=1000037002 :: classical mismatches: 2    phase-garbage batches: 6   ancilla-garbage batches: 0   FAIL
+nonce=1000040359 :: classical mismatches: 5    phase-garbage batches: 6   ancilla-garbage batches: 0   FAIL
+nonce=1000044472 :: classical mismatches: 7    phase-garbage batches: 6   ancilla-garbage batches: 0   FAIL
+nonce=1000048005 :: classical mismatches: 4    phase-garbage batches: 6   ancilla-garbage batches: 0   FAIL
+nonce=1000056339 :: classical mismatches: 8    phase-garbage batches: 8   ancilla-garbage batches: 0   FAIL
+nonce=1000062692 :: classical mismatches: 9    phase-garbage batches: 3   ancilla-garbage batches: 0   FAIL
+
+# SUMMARY: 0/9 clean. classical mism 2-11 (filter helps), phase-garbage 3-8 NEVER 0 (unscreened).
+# => clean-rate ~1 in 8e8 ; phase is the wall. See Q1152_PHASE_WALL_EXPLAINED.md.
